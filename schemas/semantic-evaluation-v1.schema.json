@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rubricproof.invalid/schemas/semantic-evaluation-v1.schema.json",
+  "title": "RubricProof v1 semantic evaluation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["criteria"],
+  "properties": {
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["criterion_id", "status"],
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,47}$"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["PASS", "FAIL", "UNRESOLVED"]
+          }
+        }
+      }
+    }
+  }
+}
